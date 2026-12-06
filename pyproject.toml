@@ -15,6 +15,7 @@ Repository = "https://github.com/iopp-kit/iopp_django"
 
 [project.optional-dependencies]
 dev = [
+    "psycopg[binary]>=3.2",
     "pytest>=8.0",
     "pytest-django>=4.8",
     "ruff>=0.8",

@@ -1,0 +1,24 @@
+[importlinter]
+root_packages =
+    iopp_django
+include_external_packages = True
+
+[importlinter:contract:binding_layers]
+name = iopp_django keeps reusable binding layers one-way
+type = layers
+layers =
+    iopp_django.abstract
+    iopp_django.review.abstract
+    iopp_django.context
+    iopp_django.adapters
+    iopp_django.review.messages
+    iopp_django.review.adapters
+    iopp_django.admin
+    iopp_django.review.admin
+    iopp_django.commands
+    iopp_django.receive
+    iopp_django.receive_channels
+    iopp_django.serve
+    iopp_django.tracing
+    iopp_django.crosswalk
+    iopp_django.history

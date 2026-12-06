@@ -1,0 +1,50 @@
+[project]
+name = "iopp-django"
+version = "0.1.0"
+description = "Django binding adapters for the iopp integration operator kit"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=6.1",
+    "asgiref>=3.8",
+    "iopp",
+]
+
+[project.urls]
+Repository = "https://github.com/iopp-kit/iopp_django"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-django>=4.8",
+    "ruff>=0.8",
+]
+tracing = [
+    "opentelemetry-sdk>=1.28.0",
+    "opentelemetry-instrumentation-django>=0.49b0",
+]
+
+[tool.uv.sources]
+# In the monorepo workspace, uv still resolves `iopp` from `packages/iopp`.
+iopp = { git = "https://github.com/iopp-kit/iopp.git" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iopp_django"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+ignore = ["UP028", "UP046", "UP047"]
+select = ["E", "F", "I", "UP"]

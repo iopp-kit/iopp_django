@@ -25,8 +25,7 @@ tracing = [
 ]
 
 [tool.uv.sources]
-# In the monorepo workspace, uv still resolves `iopp` from `packages/iopp`.
-iopp = { git = "https://github.com/iopp-kit/iopp.git" }
+iopp = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

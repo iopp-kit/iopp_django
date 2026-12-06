@@ -11,11 +11,18 @@ Adoption guide (subclassing, migrations, admin, workers, contracts):
 
 Install for local development:
 
-From the monorepo root:
+From the [iopp monorepo](https://github.com/iopp-kit/project) root:
 
 ```bash
 uv sync --package iopp-django --extra dev
 uv run --package iopp-django pytest -q
+```
+
+From a standalone clone of this repository, point `iopp` at the core library before syncing:
+
+```toml
+[tool.uv.sources]
+iopp = { git = "https://github.com/iopp-kit/iopp.git" }
 ```
 
 ## Core responsibilities

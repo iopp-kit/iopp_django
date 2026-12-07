@@ -61,7 +61,11 @@ class InMemoryBookmarkStore:
         del correlation_id
         existing = self.get(provider, resource, mode)
         now = datetime.now(tz=UTC)
-        if existing is not None and only_if_monotonic and _compare_positions(new_position, existing.position) < 0:
+        if (
+            existing is not None
+            and only_if_monotonic
+            and _compare_positions(new_position, existing.position) < 0
+        ):
             raise ValueError("bookmark position must advance monotonically")
         self._rows[(provider, resource, mode)] = Bookmark(
             provider=provider,
@@ -83,7 +87,7 @@ class InMemoryBookmarkStore:
 
 
 @pytest.mark.django_db
-def test_bookmark_adapters_match_fake_contract_with_overlap_window_returns_same_lower_bound() -> None:
+def test_bookmark_adapters_match_fake_contract_with_overlap_window_returns_same_lower_bound() -> None:  # noqa: E501
     django_adapter = DjangoBookmarkAdapter(BookmarkRecordModel)
     fake_adapter = InMemoryBookmarkStore()
     overlap = timedelta(minutes=5)
@@ -97,7 +101,9 @@ def test_bookmark_adapters_match_fake_contract_with_overlap_window_returns_same_
     assert django_bookmark is not None
     assert fake_bookmark is not None
 
-    assert django_adapter.query_lower_bound(django_bookmark) == fake_adapter.query_lower_bound(fake_bookmark)
+    django_bound = django_adapter.query_lower_bound(django_bookmark)
+    fake_bound = fake_adapter.query_lower_bound(fake_bookmark)
+    assert django_bound == fake_bound
 
 
 @pytest.mark.django_db

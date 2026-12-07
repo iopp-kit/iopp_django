@@ -21,7 +21,7 @@ def _sign_webhook(secret: str, body: bytes, timestamp: str) -> str:
 
 
 @pytest.mark.django_db
-def test_django_entrypoints_reuse_operation_context_with_receive_view_keeps_correlation_id() -> None:
+def test_django_entrypoints_reuse_operation_context_with_receive_view_keeps_correlation_id() -> None:  # noqa: E501
     dispatcher_context_ids: list[str | None] = []
     adapter = DjangoInboxAdapter(
         InboxRecordModel,

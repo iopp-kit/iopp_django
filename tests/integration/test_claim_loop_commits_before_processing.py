@@ -12,7 +12,7 @@ from iopp_django.commands import run_inbox_worker_once
 
 
 @pytest.mark.django_db(transaction=True)
-def test_claim_loop_commits_before_processing_with_claimed_rows_runs_handler_outside_transaction() -> None:
+def test_claim_loop_commits_before_processing_with_claimed_rows_runs_handler_outside_transaction() -> None:  # noqa: E501
     now = DjangoClock.utcnow()
     row = InboxRecordModel.objects.create(
         provider="acme",

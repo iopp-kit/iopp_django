@@ -233,7 +233,14 @@ class ParityDiffOperatorAdmin(ModelAdmin):
     )
     list_filter = ("classification", "run")
     search_fields = ("record_key", "field_name")
-    readonly_fields = ("run", "record_key", "field_name", "classification", "ours_display", "theirs_display")
+    readonly_fields = (
+        "run",
+        "record_key",
+        "field_name",
+        "classification",
+        "ours_display",
+        "theirs_display",
+    )
 
     def _run_special_category(self, obj: AbstractParityDiffRecord) -> bool:
         return bool(getattr(obj.run, "special_category", False))

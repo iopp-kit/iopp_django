@@ -54,7 +54,9 @@ class ServeViewSettings:
     with_history: bool = False
 
 
-def _parse_request_scope(request: HttpRequest, policy: ServeRequestScope) -> ServeRequestScope | None:
+def _parse_request_scope(
+    request: HttpRequest, policy: ServeRequestScope
+) -> ServeRequestScope | None:
     values: dict[str, str | None] = {}
     for field in _SCOPE_QUERY_FIELDS:
         raw = request.GET.get(field)

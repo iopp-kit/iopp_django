@@ -80,7 +80,11 @@ def make_replay_action(*, queue_kind: QueueKind, hook: ReplayHook):
     ) -> None:
         row_ids = tuple(str(value) for value in queryset.values_list("pk", flat=True))
         if not row_ids:
-            modeladmin.message_user(request, "No rows were selected for replay.", level=messages.WARNING)
+            modeladmin.message_user(
+                request,
+                "No rows were selected for replay.",
+                level=messages.WARNING,
+            )
             return
 
         actor = actor_from_user(request.user)
@@ -112,7 +116,10 @@ def make_replay_action(*, queue_kind: QueueKind, hook: ReplayHook):
             )
             modeladmin.message_user(
                 request,
-                f"Replay accepted for {accepted} row(s); blocked {len(blocked)} row(s): {blocked_reasons}",
+                (
+                    f"Replay accepted for {accepted} row(s); "
+                    f"blocked {len(blocked)} row(s): {blocked_reasons}"
+                ),
                 level=messages.WARNING,
             )
             return
@@ -167,7 +174,10 @@ def make_rewind_action(*, hook: RewindHook):
         if blocked_reasons:
             modeladmin.message_user(
                 request,
-                f"Rewound {rewound} bookmark(s); blocked {len(blocked_reasons)}: {', '.join(blocked_reasons)}",
+                (
+                    f"Rewound {rewound} bookmark(s); blocked {len(blocked_reasons)}: "
+                    f"{', '.join(blocked_reasons)}"
+                ),
                 level=messages.WARNING,
             )
             return
@@ -181,7 +191,9 @@ def make_rewind_action(*, hook: RewindHook):
     return rewind_selected_bookmarks
 
 
-def build_queue_admin(*, queue_kind: QueueKind, replay_hook: ReplayHook) -> type[QueueOperatorAdmin]:
+def build_queue_admin(
+    *, queue_kind: QueueKind, replay_hook: ReplayHook
+) -> type[QueueOperatorAdmin]:
     state_field = _queue_state_field(queue_kind)
     action = make_replay_action(queue_kind=queue_kind, hook=replay_hook)
 

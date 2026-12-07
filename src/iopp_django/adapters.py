@@ -255,7 +255,11 @@ class DjangoBookmarkAdapter(Generic[BookmarkRecordT]):
         self._model = model
 
     def get(self, provider: str, resource: str, mode: BookmarkMode) -> Bookmark | None:
-        row = self._model.objects.filter(provider=provider, resource=resource, mode=mode.value).first()
+        row = (
+            self._model.objects.filter(
+                provider=provider, resource=resource, mode=mode.value
+            ).first()
+        )
         if row is None:
             return None
         last_success_at = row.last_success_at or DjangoClock.utcnow()

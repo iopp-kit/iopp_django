@@ -12,22 +12,18 @@ Adoption guide (subclassing, migrations, admin, workers, contracts):
 
 Install for local development:
 
-From the [iopp monorepo](https://github.com/iopp-kit/project) root:
+From the [iopp monorepo](https://github.com/iopp-kit/project) root (uses workspace `iopp` instead of the git pin):
 
 ```bash
-uv sync --package iopp-django --extra dev
-uv run --package iopp-django pytest -q
+uv sync --package iopp --extra dev
+uv sync --directory packages/iopp_django --extra dev --extra tracing
+uv run --directory packages/iopp_django pytest -q
 ```
 
-Standalone clone (`iopp-kit/iopp_django`): use git `iopp` (not `workspace = true`) and the repo’s `uv.lock`:
-
-```toml
-[tool.uv.sources]
-iopp = { git = "https://github.com/iopp-kit/iopp.git" }
-```
+Standalone clone (`iopp-kit/iopp_django`): `pyproject.toml` pins `iopp` from GitHub; use the repo’s `uv.lock`:
 
 ```bash
-uv sync --locked --extra dev
+uv sync --locked --extra dev --extra tracing
 uv run pytest -q
 ```
 

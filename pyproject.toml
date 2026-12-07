@@ -27,7 +27,7 @@ tracing = [
 ]
 
 [tool.uv.sources]
-iopp = { workspace = true }
+iopp = { git = "https://github.com/iopp-kit/iopp.git" }
 
 [build-system]
 requires = ["hatchling"]

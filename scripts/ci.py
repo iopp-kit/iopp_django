@@ -31,7 +31,6 @@ def main() -> None:
     workspace = _resolve_workspace()
     package_directory = os.environ.get("PACKAGE_DIRECTORY", "")
     uv_iopp = os.environ.get("UV_IOPP_PACKAGE", "iopp")
-    uv_django = os.environ.get("UV_DJANGO_PACKAGE", "iopp-django")
     if not package_directory:
         package_directory = (
             "packages/iopp_django"
@@ -42,7 +41,9 @@ def main() -> None:
     pkg_root = workspace / package_directory
     os.chdir(workspace)
 
-    if (workspace / "packages" / "iopp").is_dir():
+    local_iopp = workspace / "packages" / "iopp"
+    if local_iopp.is_dir():
+        os.environ["UV_PROJECT_ENVIRONMENT"] = str(workspace / ".venv")
         _run_checked(
             [
                 "uv",
@@ -52,21 +53,36 @@ def main() -> None:
                 uv_iopp,
                 "--extra",
                 "dev",
-                "--package",
-                uv_django,
+            ]
+        )
+        _run_checked(
+            [
+                "uv",
+                "sync",
+                "--locked",
+                "--directory",
+                str(pkg_root.relative_to(workspace)),
                 "--extra",
                 "dev",
                 "--extra",
                 "tracing",
-            ]
+            ],
+            cwd=workspace,
         )
+        _run_checked(
+            [
+                "uv",
+                "pip",
+                "install",
+                "-e",
+                f"{local_iopp}[dev]",
+            ],
+            cwd=workspace,
+        )
+        _run_checked(["uv", "run", "pytest", "-q"], cwd=pkg_root)
     else:
         _run_checked(["uv", "sync", "--locked", "--extra", "dev", "--extra", "tracing"])
-
-    os.chdir(pkg_root)
-    if (workspace / "packages" / "iopp").is_dir():
-        _run_checked(["uv", "run", "--package", uv_django, "pytest", "-q"])
-    else:
+        os.chdir(pkg_root)
         _run_checked(["uv", "run", "pytest", "-q"])
 
 

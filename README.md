@@ -69,3 +69,7 @@ blocked-outcome behavior.
 - [crosswalk-operations.md](../iopp/docs/domain/crosswalk-operations.md) — feature **021** `DjangoCrosswalkStore` and admin helpers
 - [014 quickstart](../../specs/014-django-binding-adapters/quickstart.md) — focused pytest commands
 - [observability-runbook.md](../iopp/docs/l1-transport/observability-runbook.md) — correlation context reused by `iopp_django.context`
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).

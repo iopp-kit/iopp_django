@@ -18,12 +18,19 @@ uv sync --package iopp-django --extra dev
 uv run --package iopp-django pytest -q
 ```
 
-From a standalone clone of this repository, point `iopp` at the core library before syncing:
+Standalone clone (`iopp-kit/iopp_django`): use git `iopp` (not `workspace = true`) and the repo’s `uv.lock`:
 
 ```toml
 [tool.uv.sources]
 iopp = { git = "https://github.com/iopp-kit/iopp.git" }
 ```
+
+```bash
+uv sync --locked --extra dev
+uv run pytest -q
+```
+
+Regenerate package lockfiles from the monorepo after dependency changes: `python tools/lock_standalone_packages.py`.
 
 ## Core responsibilities
 

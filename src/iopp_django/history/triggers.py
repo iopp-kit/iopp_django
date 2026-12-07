@@ -116,7 +116,8 @@ def tracked_model_trigger_ddl(
         return []
     event_table = change_event_qualified_name(schema, table)
     ignored_array = _ignored_fields_sql_array(ignored_fields)
-    function_name = f"iopp_history_capture_{tracked_table.replace('.', '_')}"
+    function_slug = tracked_table.replace('"', "").replace(".", "_")
+    function_name = f"iopp_history_capture_{function_slug}"
     statements = [
         f"""
         CREATE OR REPLACE FUNCTION {function_name}() RETURNS trigger AS $$

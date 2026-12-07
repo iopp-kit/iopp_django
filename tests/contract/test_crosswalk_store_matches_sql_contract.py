@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from typing import Protocol
 from uuid import uuid4
@@ -8,6 +9,9 @@ import pytest
 from iopp.crosswalk.models import CrosswalkStatus, MatchMethod
 from iopp.crosswalk.outcomes import Found, NotFound
 from iopp.crosswalk.store import CrosswalkStore, SqlCrosswalkStore
+from iopp.integration.governance.peers.crosswalk.store import CrosswalkTable
+from sqlalchemy import delete
+from sqlalchemy.orm import Session
 from tests.testapp.models import CrosswalkRecordModel
 
 from iopp_django.crosswalk import DjangoCrosswalkStore
@@ -17,7 +21,18 @@ class _StoreFactory(Protocol):
     def __call__(self) -> CrosswalkStore: ...
 
 
+def _postgres_sqlalchemy_url() -> str:
+    user = os.environ["POSTGRES_USER"]
+    password = os.environ["POSTGRES_PASSWORD"]
+    host = os.environ.get("POSTGRES_HOST", "localhost")
+    port = os.environ.get("POSTGRES_PORT", "5432")
+    db = os.environ["POSTGRES_DB"]
+    return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{db}"
+
+
 def _sql_factory() -> CrosswalkStore:
+    if os.environ.get("POSTGRES_DB"):
+        return SqlCrosswalkStore.from_url(_postgres_sqlalchemy_url())
     return SqlCrosswalkStore.from_url("sqlite:///:memory:")
 
 
@@ -39,6 +54,10 @@ def crosswalk_store(request: pytest.FixtureRequest) -> Iterator[CrosswalkStore]:
     yield store
     if isinstance(store, DjangoCrosswalkStore):
         CrosswalkRecordModel.objects.all().delete()
+    elif isinstance(store, SqlCrosswalkStore) and os.environ.get("POSTGRES_DB"):
+        with Session(store._engine) as session:
+            session.execute(delete(CrosswalkTable))
+            session.commit()
 
 
 @pytest.mark.django_db

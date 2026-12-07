@@ -1,0 +1,26 @@
+name: iopp-django test
+description: Install and pytest for the iopp_django binding package.
+
+inputs:
+  package-directory:
+    description: Path to the iopp_django package root (`.` in a standalone clone, `packages/iopp_django` in the monorepo)
+    required: true
+  uv-iopp-package:
+    description: uv workspace name for the core iopp library
+    required: false
+    default: iopp
+  uv-django-package:
+    description: uv workspace name for this binding package
+    required: false
+    default: iopp-django
+
+runs:
+  using: composite
+  steps:
+    - name: CI
+      shell: bash
+      env:
+        PACKAGE_DIRECTORY: ${{ inputs.package-directory }}
+        UV_IOPP_PACKAGE: ${{ inputs.uv-iopp-package }}
+        UV_DJANGO_PACKAGE: ${{ inputs.uv-django-package }}
+      run: python "${{ github.workspace }}/${{ inputs.package-directory }}/scripts/ci.py"

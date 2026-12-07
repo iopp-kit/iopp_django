@@ -133,7 +133,7 @@ def tracked_model_trigger_ddl(
                 INSERT INTO {event_table} (
                     table_name, pk, old, new, diff, actor, correlation_id
                 ) VALUES (
-                    TG_TABLE_SCHEMA || '.' || TG_TABLE_NAME,
+                    TG_TABLE_NAME,
                     NEW.id::text,
                     NULL,
                     new_json,
@@ -155,7 +155,7 @@ def tracked_model_trigger_ddl(
                 INSERT INTO {event_table} (
                     table_name, pk, old, new, diff, actor, correlation_id
                 ) VALUES (
-                    TG_TABLE_SCHEMA || '.' || TG_TABLE_NAME,
+                    TG_TABLE_NAME,
                     NEW.id::text,
                     to_jsonb(OLD),
                     to_jsonb(NEW),
@@ -168,7 +168,7 @@ def tracked_model_trigger_ddl(
                 INSERT INTO {event_table} (
                     table_name, pk, old, new, diff, actor, correlation_id
                 ) VALUES (
-                    TG_TABLE_SCHEMA || '.' || TG_TABLE_NAME,
+                    TG_TABLE_NAME,
                     OLD.id::text,
                     to_jsonb(OLD),
                     NULL,

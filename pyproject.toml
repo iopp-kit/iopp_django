@@ -1,7 +1,7 @@
 [project]
 name = "iopp-django"
 version = "0.1.0"
-description = "Django binding adapters for the iopp integration operator kit"
+description = "Django binding adapters for iopp (Inbound | Outbound & Pull | Push)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

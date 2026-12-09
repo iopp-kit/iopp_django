@@ -33,6 +33,10 @@ Package install and validation: [`packages/iopp_django/README.md`](../README.md)
 - admin replay and rewind actions
 - management-command and worker helpers
 - Django webhook receive entrypoints that reuse the canonical operation context
+- **`iopp_django.exchange_log`**: re-exports `ExchangeLogRecord` / `build_safe_summary` from `iopp` plus
+  an `ExchangeLogPort` protocol and `fail_open_record` for host ORM adapters (feature **420**).
+- **`iopp_django.outbox.sync_policy`**: `SyncStateView`, `is_outbound_echo`, and `should_send_push`
+  delegate to `iopp.policy`; host apps still build wire payloads and own outbox tables.
 
 ## Consuming-app subclassing and migrations
 

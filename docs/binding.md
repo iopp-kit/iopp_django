@@ -207,11 +207,11 @@ The binding package enforces its own internal layer order with `packages/iopp_dj
 It also has a package-boundary pytest guard that rejects provider-style `api` or `domain` imports
 from `packages/iopp_django/src/iopp_django/`.
 
-The pure core remains Django-free; see `packages/iopp/tests/architecture/test_core_modules_remain_django_free.py`.
+The pure core remains Django-free; see `packages/iopp_http/tests/architecture/test_core_modules_remain_django_free.py`.
 
 ## Validation
 
-Run the core architecture guard from `packages/iopp/`:
+Run the core architecture guard from `packages/iopp_http/`:
 
 ```bash
 pytest tests/architecture/test_core_modules_remain_django_free.py -q

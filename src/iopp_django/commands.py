@@ -3,8 +3,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from iopp.state.outbox import RelayPolicy, run_relay_once
-from iopp.state.outbox.relay import PushExecutor
+from iopp_http.state.outbox import RelayPolicy, run_relay_once
+from iopp_http.state.outbox.relay import PushExecutor
 
 from iopp_django.context import Direction, bind_management_command_context
 

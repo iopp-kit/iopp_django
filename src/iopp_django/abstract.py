@@ -4,9 +4,9 @@ from uuid import uuid4
 
 from django.db import models
 from django.utils import timezone
-from iopp.state.bookmarks.models import BookmarkMode
-from iopp.state.inbox.store import InboxProcessingState
-from iopp.state.outbox.models import OutboxState
+from iopp_http.state.bookmarks.models import BookmarkMode
+from iopp_http.state.inbox.store import InboxProcessingState
+from iopp_http.state.outbox.models import OutboxState
 
 
 def _enum_choices(

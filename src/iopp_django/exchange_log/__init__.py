@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Protocol
 
-from iopp.platform.observability.exchange_log import ExchangeLogRecord, build_safe_summary
+from iopp_http.platform.observability.exchange_log import ExchangeLogRecord, build_safe_summary
 
 __all__ = [
     "ExchangeLogPort",

@@ -7,7 +7,7 @@ use `iopp_django.receive_channels`.
 ## File-drop upload view
 
 ```python
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
 
 from iopp_django import DjangoInboxAdapter, create_django_file_drop_receive_view
 

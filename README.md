@@ -4,7 +4,7 @@
 Shared Django binding adapters for `iopp` (feature **014**).
 
 This package keeps Django-specific persistence, admin, and worker wiring out of the pure
-`packages/iopp/src/iopp/` core while giving Django applications reusable queue, bookmark, crosswalk, and
+`packages/iopp_http/src/iopp_http/` core while giving Django applications reusable queue, bookmark, crosswalk, and
 operation-context adapters.
 
 Adoption guide (subclassing, migrations, admin, workers, contracts):
@@ -15,7 +15,7 @@ Install for local development:
 From the [iopp monorepo](https://github.com/iopp-kit/project) root (uses workspace `iopp` instead of the git pin):
 
 ```bash
-uv sync --package iopp --extra dev
+uv sync --package iopp_http --extra dev
 uv sync --directory packages/iopp_django --extra dev --extra tracing
 uv run --directory packages/iopp_django pytest -q
 ```

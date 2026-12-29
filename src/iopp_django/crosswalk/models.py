@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from django.db import models
 from django.utils import timezone
-from iopp.crosswalk.models import CrosswalkStatus, MatchMethod
+from iopp_http.crosswalk.models import CrosswalkStatus, MatchMethod
 
 
 def _enum_choices(enum_type: type[CrosswalkStatus] | type[MatchMethod]) -> list[tuple[str, str]]:

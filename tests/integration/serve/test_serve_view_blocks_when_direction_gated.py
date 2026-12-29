@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 from django.test import RequestFactory
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
 from tests.integration.serve.conftest import response_json
 
 from iopp_django.serve import ServeViewSettings, create_django_serve_view

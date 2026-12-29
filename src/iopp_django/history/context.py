@@ -6,10 +6,10 @@ from typing import TypeVar
 
 from django.conf import settings
 from django.db import connection
-from iopp.history.context import get_operation_context as get_history_operation_context
-from iopp.history.context import parse_actor
-from iopp.observability.context import get_operation_context as get_shared_operation_context
-from iopp.observability.context import new_correlation_id, resolve_correlation_id
+from iopp_http.history.context import get_operation_context as get_history_operation_context
+from iopp_http.history.context import parse_actor
+from iopp_http.observability.context import get_operation_context as get_shared_operation_context
+from iopp_http.observability.context import new_correlation_id, resolve_correlation_id
 
 from iopp_django.history.triggers import clear_history_session_context, set_history_session_context
 

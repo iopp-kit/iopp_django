@@ -3,7 +3,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 import pytest
-from iopp.migration.orchestration import GateName
+from iopp_http.migration.orchestration import GateName
 from tests.testapp.models import ParityRunRecord
 
 from iopp_django.review.adapters import CutoverSnapshotInputs, evaluate_cutover_panel

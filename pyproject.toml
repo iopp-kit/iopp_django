@@ -1,14 +1,14 @@
 [project]
 name = "iopp-django"
 version = "0.1.0"
-description = "Django binding adapters for iopp (Inbound | Outbound & Pull | Push)"
+description = "Django binding adapters for iopp_http (Inbound | Outbound & Pull | Push)"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
     "Django>=6.1",
     "asgiref>=3.8",
-    "iopp",
+    "iopp_http",
 ]
 
 [project.urls]
@@ -27,7 +27,7 @@ tracing = [
 ]
 
 [tool.uv.sources]
-iopp = { git = "https://github.com/iopp-kit/iopp.git", rev = "58d18e872b9fa1797e65f3261e8ef82c42f8e383" }
+iopp_http = { git = "https://github.com/iopp-kit/iopp_http.git", rev = "ad87598dbd85fbd0988df743e836851dd994c1e4" }
 
 [build-system]
 requires = ["hatchling"]

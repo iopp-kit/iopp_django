@@ -4,7 +4,7 @@ from datetime import timedelta
 
 import pytest
 from django.db import connection
-from iopp.state.inbox.store import InboxProcessingState
+from iopp_http.state.inbox.store import InboxProcessingState
 from tests.testapp.models import InboxRecordModel
 
 from iopp_django.adapters import DjangoClock, DjangoInboxAdapter

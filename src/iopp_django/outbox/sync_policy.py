@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from iopp.policy import is_echo, should_push
+from iopp_http.policy import is_echo, should_push
 
 
 @dataclass(frozen=True, slots=True)

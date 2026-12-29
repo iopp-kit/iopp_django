@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from iopp.history.context import get_operation_context
-from iopp.observability.context import resolve_correlation_id
+from iopp_http.history.context import get_operation_context
+from iopp_http.observability.context import resolve_correlation_id
 from tests.testapp.models import HistoryTrackedModel
 
 from iopp_django.context import bind_management_command_context, bind_request_operation_context

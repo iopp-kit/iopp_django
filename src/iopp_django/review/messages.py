@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from iopp.migration.orchestration import GateName
+from iopp_http.migration.orchestration import GateName
 
 EMPTY_PARITY_RUNS_MESSAGE = (
     "No parity runs yet. Run the parity command documented in "
-    "packages/iopp/docs/domain/migration-cutover.md and operator-review.md."
+    "packages/iopp_http/docs/domain/migration-cutover.md and operator-review.md."
 )
 EMPTY_SYNC_CONFLICTS_MESSAGE = (
     "No sync conflicts recorded. Open conflicts appear when ownership policy "

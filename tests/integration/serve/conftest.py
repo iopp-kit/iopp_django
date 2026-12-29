@@ -4,8 +4,8 @@ import json
 
 import pytest
 from django.http import HttpResponse
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
-from iopp.serve import (
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.serve import (
     ServeContinuationPolicy,
     ServeDirectionPolicy,
     ServeRequestScope,

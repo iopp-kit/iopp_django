@@ -5,10 +5,10 @@ from typing import Any
 
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from iopp.lifecycle import ProviderManifest
-from iopp.lifecycle.switches import LifecycleSwitchSnapshot
-from iopp.observability.context import resolve_correlation_id
-from iopp.receive.channels import (
+from iopp_http.lifecycle import ProviderManifest
+from iopp_http.lifecycle.switches import LifecycleSwitchSnapshot
+from iopp_http.observability.context import resolve_correlation_id
+from iopp_http.receive.channels import (
     FileDropDescriptor,
     FileDropIntegrityFailure,
     IntakePutAccepted,
@@ -19,7 +19,7 @@ from iopp.receive.channels import (
     put_intake_envelope,
     validate_file_drop_descriptor,
 )
-from iopp.state.inbox.store import PutStatus
+from iopp_http.state.inbox.store import PutStatus
 
 from iopp_django.context import bind_request_operation_context
 from iopp_django.receive import ReceiveInbox

@@ -6,8 +6,8 @@ from hashlib import sha256
 
 import pytest
 from django.test import RequestFactory
-from iopp.observability.tracing import current_trace_id
-from iopp.receive import HmacSignatureVerifier
+from iopp_http.observability.tracing import current_trace_id
+from iopp_http.receive import HmacSignatureVerifier
 from tests.testapp.models import InboxRecordModel
 
 import iopp_django  # noqa: F401 — import must not require OTEL extras

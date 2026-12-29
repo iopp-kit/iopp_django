@@ -9,8 +9,8 @@ from hashlib import sha256
 import pytest
 import structlog
 from django.test import RequestFactory
-from iopp.observability.logging import assert_log_redaction, configure_integration_logging
-from iopp.receive import HmacSignatureVerifier
+from iopp_http.observability.logging import assert_log_redaction, configure_integration_logging
+from iopp_http.receive import HmacSignatureVerifier
 from tests.testapp.models import InboxRecordModel
 
 from iopp_django.adapters import DjangoInboxAdapter
@@ -37,7 +37,7 @@ def test_logs_include_trace_id_without_body(otel_memory_exporter: object) -> Non
     logged_lines: list[str] = []
 
     def dispatcher(_row_id: str) -> None:
-        from iopp.observability.logging import (
+        from iopp_http.observability.logging import (
             _apply_redaction,
             _merge_operation_context,
             _merge_trace_id,

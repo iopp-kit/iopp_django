@@ -3,8 +3,8 @@ from __future__ import annotations
 from uuid import uuid4
 
 import pytest
-from iopp.crosswalk.models import CrosswalkStatus, MatchMethod
-from iopp.crosswalk.outcomes import Found, NotFound
+from iopp_http.crosswalk.models import CrosswalkStatus, MatchMethod
+from iopp_http.crosswalk.outcomes import Found, NotFound
 from tests.testapp.models import CrosswalkRecordModel
 
 from iopp_django.crosswalk import DjangoCrosswalkStore

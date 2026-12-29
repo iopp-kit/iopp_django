@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.platform.observability.exchange_log import ExchangeLogRecord
+from iopp_http.platform.observability.exchange_log import ExchangeLogRecord
 from iopp_django.exchange_log import build_safe_summary, fail_open_record
 
 

@@ -4,8 +4,8 @@ import importlib.util
 from enum import StrEnum
 
 from django import get_version
-from iopp.history.adapters import DEFAULT_ADAPTER_CHOICE
-from iopp.history.models import AdapterChoice
+from iopp_http.history.adapters import DEFAULT_ADAPTER_CHOICE
+from iopp_http.history.models import AdapterChoice
 
 
 class HistoryAdapterProbeOutcome(StrEnum):

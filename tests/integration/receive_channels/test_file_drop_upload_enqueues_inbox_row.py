@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 from django.test import RequestFactory
-from iopp.observability.context import get_operation_context
+from iopp_http.observability.context import get_operation_context
 from tests.integration.receive_channels.conftest import file_drop_multipart, response_json
 from tests.testapp.models import InboxRecordModel
 

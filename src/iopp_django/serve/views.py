@@ -5,11 +5,11 @@ from typing import Any
 
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from iopp.lifecycle import ProviderManifest
-from iopp.lifecycle.switches import LifecycleSwitchSnapshot
-from iopp.migration.phases import MigrationPhase
-from iopp.observability.context import get_operation_context, resolve_correlation_id
-from iopp.serve import (
+from iopp_http.lifecycle import ProviderManifest
+from iopp_http.lifecycle.switches import LifecycleSwitchSnapshot
+from iopp_http.migration.phases import MigrationPhase
+from iopp_http.observability.context import get_operation_context, resolve_correlation_id
+from iopp_http.serve import (
     ServeCapability,
     ServeCursor,
     ServedReadOutcome,

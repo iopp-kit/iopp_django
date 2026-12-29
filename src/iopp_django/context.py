@@ -5,11 +5,11 @@ from contextlib import AbstractContextManager, contextmanager
 from typing import Any, Literal
 
 from django.http import HttpRequest
-from iopp.observability.context import (
+from iopp_http.observability.context import (
     OperationContext,
     clear_operation_context,
 )
-from iopp.observability.context import (
+from iopp_http.observability.context import (
     operation_scope as core_operation_scope,
 )
 

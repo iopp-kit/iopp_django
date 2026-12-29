@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.policy import content_hash
+from iopp_http.policy import content_hash
 from iopp_django.outbox.sync_policy import SyncStateView, is_outbound_echo, should_send_push
 
 

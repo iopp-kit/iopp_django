@@ -12,7 +12,7 @@ from django.http import HttpRequest
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
-from iopp.observability.context import get_operation_context
+from iopp_http.observability.context import get_operation_context
 
 from iopp_django.context import actor_from_user, bind_admin_action_context
 from iopp_django.review.abstract import (

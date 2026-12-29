@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from django.test import RequestFactory
-from iopp.serve import issue_serve_cursor
+from iopp_http.serve import issue_serve_cursor
 from tests.integration.serve.conftest import response_json
 
 from iopp_django.serve import ServeViewSettings, create_django_serve_view

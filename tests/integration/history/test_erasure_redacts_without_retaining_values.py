@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from iopp.history.erasure import (
+from iopp_http.history.erasure import (
     ErasureActionKind,
     ErasurePlanningContext,
     ErasureTarget,

@@ -4,9 +4,9 @@ from typing import Any, Protocol
 
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from iopp.observability.context import resolve_correlation_id
-from iopp.receive.verify import SignatureVerifier, VerificationError
-from iopp.state.inbox.store import PutResult, PutStatus
+from iopp_http.observability.context import resolve_correlation_id
+from iopp_http.receive.verify import SignatureVerifier, VerificationError
+from iopp_http.state.inbox.store import PutResult, PutStatus
 
 from iopp_django.context import bind_request_operation_context
 

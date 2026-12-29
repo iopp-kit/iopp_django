@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from iopp.history.adapters import DEFAULT_ADAPTER_CHOICE
+from iopp_http.history.adapters import DEFAULT_ADAPTER_CHOICE
 
 from iopp_django.history.adapters import HistoryAdapterProbeOutcome, select_history_adapter
 

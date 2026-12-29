@@ -3,11 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-from iopp.migration import CutoverSnapshot, evaluate_cutover, evaluate_rollback
-from iopp.migration.orchestration import GateOutcome
-from iopp.migration.parity import ParityResult
-from iopp.migration.phases import MigrationPhase
-from iopp.observability.redaction import RedactionPolicy, redact_event_dict
+from iopp_http.migration import CutoverSnapshot, evaluate_cutover, evaluate_rollback
+from iopp_http.migration.orchestration import GateOutcome
+from iopp_http.migration.parity import ParityResult
+from iopp_http.migration.phases import MigrationPhase
+from iopp_http.observability.redaction import RedactionPolicy, redact_event_dict
 
 from iopp_django.review.abstract import AbstractParityRunRecord, ParityRunStatus
 from iopp_django.review.messages import gate_message_for_reason

@@ -6,8 +6,8 @@ from hashlib import sha256
 
 import pytest
 from django.test import RequestFactory
-from iopp.observability.context import get_operation_context
-from iopp.receive import HmacSignatureVerifier
+from iopp_http.observability.context import get_operation_context
+from iopp_http.receive import HmacSignatureVerifier
 from tests.testapp.models import InboxRecordModel
 
 from iopp_django.adapters import DjangoInboxAdapter

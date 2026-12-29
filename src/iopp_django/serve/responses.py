@@ -5,7 +5,7 @@ import json
 import logging
 
 from django.http import HttpResponse, JsonResponse
-from iopp.serve.contracts import ServeCursor, ServedReadOutcome
+from iopp_http.serve.contracts import ServeCursor, ServedReadOutcome
 
 _logger = logging.getLogger(__name__)
 

@@ -4,7 +4,7 @@ from typing import Protocol
 
 from django.core.files.uploadedfile import UploadedFile
 from django.http import HttpRequest
-from iopp.receive.channels import FileDropDescriptor
+from iopp_http.receive.channels import FileDropDescriptor
 
 
 class UploadAuthenticityHook(Protocol):

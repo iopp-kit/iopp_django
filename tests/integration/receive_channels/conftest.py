@@ -5,7 +5,7 @@ import json
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import HttpResponse
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
 
 
 def response_json(response: HttpResponse) -> dict[str, object]:

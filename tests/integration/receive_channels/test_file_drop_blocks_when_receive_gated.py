@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 from django.test import RequestFactory
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
-from iopp.lifecycle.switches import LifecycleSwitchSnapshot
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.lifecycle.switches import LifecycleSwitchSnapshot
 from tests.integration.receive_channels.conftest import file_drop_multipart, response_json
 from tests.testapp.models import InboxRecordModel
 

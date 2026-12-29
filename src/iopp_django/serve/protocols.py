@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from django.http import HttpRequest
-from iopp.serve.contracts import ServeCapability, ServeCursor, ServedReadOutcome, ServeRequestScope
+from iopp_http.serve.contracts import ServeCapability, ServeCursor, ServedReadOutcome, ServeRequestScope
 
 
 class ServeAuthError(Exception):

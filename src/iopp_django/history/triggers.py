@@ -11,7 +11,7 @@ from django.db import connection, connections
 from django.db.backends.base.base import BaseDatabaseWrapper
 from django.db.models import Model
 from django.db.models.signals import post_delete, post_save, pre_save
-from iopp.history.adapters import DEFAULT_IGNORED_FIELDS, is_bookkeeping_only_change
+from iopp_http.history.adapters import DEFAULT_IGNORED_FIELDS, is_bookkeeping_only_change
 
 HISTORY_ACTOR_SETTING = "iopp.history_actor"
 HISTORY_CORRELATION_SETTING = "iopp.history_correlation_id"

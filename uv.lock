@@ -134,7 +134,7 @@ wheels = [
 [[package]]
 name = "iopp"
 version = "0.1.0"
-source = { git = "https://github.com/iopp-kit/iopp.git#567c0c0ba1d120187314baaa6b427fa9c43cf529" }
+source = { git = "https://github.com/iopp-kit/iopp_http.git#567c0c0ba1d120187314baaa6b427fa9c43cf529" }
 dependencies = [
     { name = "certifi" },
     { name = "httpx2" },
@@ -173,7 +173,7 @@ tracing = [
 requires-dist = [
     { name = "asgiref", specifier = ">=3.8" },
     { name = "django", specifier = ">=6.1" },
-    { name = "iopp", git = "https://github.com/iopp-kit/iopp.git" },
+    { name = "iopp_http", git = "https://github.com/iopp-kit/iopp_http.git" },
     { name = "opentelemetry-instrumentation-django", marker = "extra == 'tracing'", specifier = ">=0.49b0" },
     { name = "opentelemetry-sdk", marker = "extra == 'tracing'", specifier = ">=1.28.0" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'dev'", specifier = ">=3.2" },

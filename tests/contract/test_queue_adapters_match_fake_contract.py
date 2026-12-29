@@ -6,12 +6,12 @@ from typing import Any
 from uuid import UUID, uuid4
 
 import pytest
-from iopp._persistence import utcnow
-from iopp.observability.context import resolve_correlation_id
-from iopp.state.inbox.store import InboxProcessingState, PutResult, PutStatus
-from iopp.state.outbox import OutboxDraft, OutboxState, RelayPolicy, run_relay_once
-from iopp.state.outbox.keys import derive_idempotency_key
-from iopp.transport.errors import IntegrationError
+from iopp_http._persistence import utcnow
+from iopp_http.observability.context import resolve_correlation_id
+from iopp_http.state.inbox.store import InboxProcessingState, PutResult, PutStatus
+from iopp_http.state.outbox import OutboxDraft, OutboxState, RelayPolicy, run_relay_once
+from iopp_http.state.outbox.keys import derive_idempotency_key
+from iopp_http.transport.errors import IntegrationError
 from tests.testapp.models import InboxRecordModel, OutboxRecordModel
 
 from iopp_django.adapters import DjangoInboxAdapter, DjangoOutboxAdapter

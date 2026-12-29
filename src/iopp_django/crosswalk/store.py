@@ -6,9 +6,9 @@ from uuid import UUID, uuid4
 
 from django.db import DatabaseError, IntegrityError, transaction
 from django.utils import timezone
-from iopp.crosswalk.errors import CrosswalkStorageError
-from iopp.crosswalk.models import CrosswalkRow, CrosswalkStatus, MatchMethod
-from iopp.crosswalk.outcomes import Found, NotFound, ResolutionOutcome
+from iopp_http.crosswalk.errors import CrosswalkStorageError
+from iopp_http.crosswalk.models import CrosswalkRow, CrosswalkStatus, MatchMethod
+from iopp_http.crosswalk.outcomes import Found, NotFound, ResolutionOutcome
 
 from iopp_django.crosswalk.models import AbstractCrosswalkRecord
 

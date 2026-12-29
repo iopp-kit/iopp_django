@@ -4,8 +4,8 @@ from datetime import UTC, datetime
 
 import pytest
 from django.test import RequestFactory
-from iopp.observability.context import get_operation_context
-from iopp.serve import ServedReadOutcome, issue_serve_cursor
+from iopp_http.observability.context import get_operation_context
+from iopp_http.serve import ServedReadOutcome, issue_serve_cursor
 from tests.integration.serve.conftest import response_json
 from tests.testapp.models import OutboxRecordModel
 

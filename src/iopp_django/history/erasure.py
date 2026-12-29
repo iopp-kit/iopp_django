@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from django.db import connection
-from iopp.history.erasure import ErasureActionKind
-from iopp.history.models import ErasurePlan, HistoryEvent
+from iopp_http.history.erasure import ErasureActionKind
+from iopp_http.history.models import ErasurePlan, HistoryEvent
 
 _REDACT_TOKEN = "[redacted]"
 

@@ -6,10 +6,10 @@ from typing import Protocol
 from uuid import uuid4
 
 import pytest
-from iopp.crosswalk.models import CrosswalkStatus, MatchMethod
-from iopp.crosswalk.outcomes import Found, NotFound
-from iopp.crosswalk.store import CrosswalkStore, SqlCrosswalkStore
-from iopp.integration.governance.peers.crosswalk.store import CrosswalkTable
+from iopp_http.crosswalk.models import CrosswalkStatus, MatchMethod
+from iopp_http.crosswalk.outcomes import Found, NotFound
+from iopp_http.crosswalk.store import CrosswalkStore, SqlCrosswalkStore
+from iopp_http.integration.governance.peers.crosswalk.store import CrosswalkTable
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 from tests.testapp.models import CrosswalkRecordModel

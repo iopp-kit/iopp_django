@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import pytest
-from iopp.state.bookmarks.models import Bookmark, BookmarkMode, ReplicationBound
+from iopp_http.state.bookmarks.models import Bookmark, BookmarkMode, ReplicationBound
 from tests.testapp.models import BookmarkRecordModel
 
 from iopp_django.adapters import DjangoBookmarkAdapter

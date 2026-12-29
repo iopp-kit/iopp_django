@@ -30,7 +30,7 @@ def _resolve_workspace() -> Path:
 def main() -> None:
     workspace = _resolve_workspace()
     package_directory = os.environ.get("PACKAGE_DIRECTORY", "")
-    uv_iopp = os.environ.get("UV_IOPP_PACKAGE", "iopp")
+    uv_iopp = os.environ.get("UV_IOPP_PACKAGE", "iopp_http")
     if not package_directory:
         package_directory = (
             "packages/iopp_django"
@@ -41,7 +41,7 @@ def main() -> None:
     pkg_root = workspace / package_directory
     os.chdir(workspace)
 
-    local_iopp = workspace / "packages" / "iopp"
+    local_iopp = workspace / "packages" / "iopp_http"
     if local_iopp.is_dir():
         os.environ["UV_PROJECT_ENVIRONMENT"] = str(workspace / ".venv")
         _run_checked(

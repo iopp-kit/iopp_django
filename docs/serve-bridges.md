@@ -7,8 +7,8 @@ receive stays in [`binding.md`](binding.md); file-drop uploads use
 ## Serve poll view
 
 ```python
-from iopp.lifecycle import Direction, Lifecycle, ProviderManifest
-from iopp.serve import (
+from iopp_http.lifecycle import Direction, Lifecycle, ProviderManifest
+from iopp_http.serve import (
     ServeContinuationPolicy,
     ServeDirectionPolicy,
     ServeRequestScope,

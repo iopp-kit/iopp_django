@@ -8,13 +8,13 @@ from typing import Any, Generic, TypeVar
 from django.db import connection, transaction
 from django.db.models import Model, QuerySet
 from django.utils import timezone
-from iopp.observability.context import resolve_correlation_id
-from iopp.state.bookmarks.models import Bookmark, BookmarkMode, ReplicationBound
-from iopp.state.inbox.store import InboxProcessingState, PutResult, PutStatus
-from iopp.state.outbox.keys import derive_idempotency_key
-from iopp.state.outbox.models import OutboxState
-from iopp.state.outbox.store import OutboxDraft
-from iopp.transport.errors import IntegrationError
+from iopp_http.observability.context import resolve_correlation_id
+from iopp_http.state.bookmarks.models import Bookmark, BookmarkMode, ReplicationBound
+from iopp_http.state.inbox.store import InboxProcessingState, PutResult, PutStatus
+from iopp_http.state.outbox.keys import derive_idempotency_key
+from iopp_http.state.outbox.models import OutboxState
+from iopp_http.state.outbox.store import OutboxDraft
+from iopp_http.transport.errors import IntegrationError
 
 from iopp_django.abstract import AbstractBookmarkRecord, AbstractInboxRecord, AbstractOutboxRecord
 

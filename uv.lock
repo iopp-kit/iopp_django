@@ -132,29 +132,13 @@ wheels = [
 ]
 
 [[package]]
-name = "iopp"
-version = "0.1.0"
-source = { git = "https://github.com/iopp-kit/iopp_http.git#567c0c0ba1d120187314baaa6b427fa9c43cf529" }
-dependencies = [
-    { name = "certifi" },
-    { name = "httpx2" },
-    { name = "pydantic" },
-    { name = "pydantic-settings" },
-    { name = "pyyaml" },
-    { name = "sqlalchemy" },
-    { name = "stamina" },
-    { name = "starlette" },
-    { name = "structlog" },
-]
-
-[[package]]
 name = "iopp-django"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "asgiref" },
     { name = "django" },
-    { name = "iopp" },
+    { name = "iopp-http" },
 ]
 
 [package.optional-dependencies]
@@ -173,7 +157,7 @@ tracing = [
 requires-dist = [
     { name = "asgiref", specifier = ">=3.8" },
     { name = "django", specifier = ">=6.1" },
-    { name = "iopp_http", git = "https://github.com/iopp-kit/iopp_http.git" },
+    { name = "iopp-http", git = "https://github.com/iopp-kit/iopp_http.git?rev=ad87598dbd85fbd0988df743e836851dd994c1e4" },
     { name = "opentelemetry-instrumentation-django", marker = "extra == 'tracing'", specifier = ">=0.49b0" },
     { name = "opentelemetry-sdk", marker = "extra == 'tracing'", specifier = ">=1.28.0" },
     { name = "psycopg", extras = ["binary"], marker = "extra == 'dev'", specifier = ">=3.2" },
@@ -182,6 +166,22 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.8" },
 ]
 provides-extras = ["dev", "tracing"]
+
+[[package]]
+name = "iopp-http"
+version = "0.1.0"
+source = { git = "https://github.com/iopp-kit/iopp_http.git?rev=ad87598dbd85fbd0988df743e836851dd994c1e4#ad87598dbd85fbd0988df743e836851dd994c1e4" }
+dependencies = [
+    { name = "certifi" },
+    { name = "httpx2" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "pyyaml" },
+    { name = "sqlalchemy" },
+    { name = "stamina" },
+    { name = "starlette" },
+    { name = "structlog" },
+]
 
 [[package]]
 name = "opentelemetry-api"

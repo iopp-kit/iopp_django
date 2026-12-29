@@ -20,7 +20,7 @@ uv sync --directory packages/iopp_django --extra dev --extra tracing
 uv run --directory packages/iopp_django pytest -q
 ```
 
-Standalone clone (`iopp-kit/iopp_django`): `pyproject.toml` pins `iopp` from GitHub; use the repo’s `uv.lock`:
+Standalone clone (`iopp-kit/iopp_django`): `pyproject.toml` pins `iopp_http` from GitHub; use the repo’s `uv.lock`:
 
 ```bash
 uv sync --locked --extra dev --extra tracing

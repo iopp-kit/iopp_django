@@ -30,7 +30,7 @@ def _resolve_workspace() -> Path:
 def main() -> None:
     workspace = _resolve_workspace()
     package_directory = os.environ.get("PACKAGE_DIRECTORY", "")
-    uv_iopp = os.environ.get("UV_IOPP_PACKAGE", "iopp_http")
+    uv_iopp = os.environ.get("UV_IOPP_PACKAGE", "iopp-http")
     if not package_directory:
         package_directory = (
             "packages/iopp_django"
